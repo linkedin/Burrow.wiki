@@ -5,8 +5,8 @@ Here lives the documentation on Burrow, your friendly consumer lag monitor for A
 * [[Consumer Lag Evaluation Rules|Consumer-Lag-Evaluation-Rules]]
 * [[HTTP Requests|HTTP-Endpoint]]
 * [[Notifiers|Burrow-Notifiers]]
-** [[Emailer|Email-Notifier]]
-** [[HTTP Notifier|HTTP-Notifier]]
+  * [[Emailer|Email-Notifier]]
+  * [[HTTP Notifier|HTTP-Notifier]]
 * [[Known Issues|Known-Issues]]
 * [[Upcoming Work|Upcoming-Work]]
 
