@@ -1,0 +1,65 @@
+###Name
+Consumer Group Status
+
+###Usage
+This endpoint returns the current status of the consumer group, based on evaluation of all partitions it consumes. The evaluation is performed on request, and the result is calculated based on the [[consumer lag evaluation rules|Consumer-Lag-Evaluation-Rules]].
+
+###URL path
+GET /v2/kafka/(cluster)/consumer/(group)/status
+
+###Parameters
+| Name | Format | Description |
+| ---- | ------ | ----------- |
+| cluster | string | The name of a Kafka cluster, as returned by the [[List Clusters|http-request-list-clusters]] request. |
+| group | string | The name of a Kafka consumer group, as returned by the [[List Consumers|http-request-list-consumers]] request. |
+
+
+###Response
+The response contains an `status` key whose value is a map containing the results and details on which partitions are not in a good state:
+```json
+{
+  "error": false,
+  "message": "consumer group status returned",
+  "status": {
+    "cluster": "clustername",
+    "group": "groupname",
+    "status": "WARN",
+    "complete": true,
+    "partitions": [
+      {
+        "topic": "topicA",
+        "partition": 0,
+        "status": "WARN",
+        "start": {
+          "offset": 823889,
+          "timestamp": 1432423256000,
+          "lag": 20
+        }
+        "end": {
+          "offset": 824743,
+          "timestamp": 1432423796000,
+          "lag": 25
+        }
+      }
+      ...
+    ]
+  }
+}
+```
+
+The `status` fields are a short string describing the status of either the group or partition. Valid strings are:
+* **NOTFOUND** - The group is not found for this cluster
+* **OK** - The group or partition is in a good state
+* **WARN** - The group or partition is in a warning state. For example, the offsets are moving but lag is increasing
+* **ERR** - The group is in an error state. For example, the offsets have stopped for one or more partitions but lag is non-zero
+* **STOP** - The partition has stopped. For example, the offsets have not been committed in a log period of time
+* **STALL** - The partition has stalled. For example, the offsets are being committed, but they are not changing and the lag is non-zero
+
+###Possible errors
+* Cluster Not Found
+  If an unknown cluster name is provided, a 404 error will be returned with a JSON response body.
+* Group Not Found
+  If an unknown consumer group name is provided, a 404 error will be returned with a JSON response body.
+* JSON Encoding Error
+  If there is a failure encoding the JSON response, a 500 error will be returned with a JSON response body.
+
