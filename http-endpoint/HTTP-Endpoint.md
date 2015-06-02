@@ -13,7 +13,9 @@ For bad requests, Burrow will return an appropriate HTTP status code in the 400 
 The table below lists all of the supported HTTP requests and links to a detailed page on each one that shows the request and response formats.
 
 | Request | Method | URL Format |
+| ------- | ------ | ---------- |
 | Healthcheck | GET | /admin |
+| ----------- | --- | ------ |
 | [[List Clusters|http-request-list-clusters]] | GET | /v2/kafka |
 | [[Kafka Cluster Detail|http-request-kafka-cluster-detail]] | GET | /v2/kafka/(cluster) |
 | [[List Consumers|http-request-list-consumers]] | GET | /v2/kafka/(cluster)/consumer |
@@ -22,4 +24,5 @@ The table below lists all of the supported HTTP requests and links to a detailed
 | [[Consumer Group Status|http-request-consumer-group-status]] | GET | /v2/kafka/(cluster)/consumer/(group)/status |
 | [[List Cluster Topics|http-request-list-cluster-topics]] | GET | /v2/kafka/(cluster)/topic |
 | [[Cluster Topic Detail|http-request-cluster-topic-detail]] | GET | /v2/kafka/(cluster)/topic/(topic) |
+| ---------------------- | --- | --------------------------- |
 | [[List Clusters|http-request-list-clusters]] | GET | /v2/zookeeper |
