@@ -5,7 +5,7 @@ Healthcheck
 This endpoint is used as a healthcheck of Burrow, whether for monitoring or load balancing within a VIP.
 
 ###URL path
-GET /admin
+GET /burrow/admin
 
 ###Parameters
 None
