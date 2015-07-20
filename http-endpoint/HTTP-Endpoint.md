@@ -14,7 +14,7 @@ The table below lists all of the supported HTTP requests and links to a detailed
 
 | Request | Method | URL Format |
 | ------- | ------ | ---------- |
-| [[Healthcheck|http-request-healthcheck]] | GET | /admin |
+| [[Healthcheck|http-request-healthcheck]] | GET | /burrow/admin |
 | [[List Clusters|http-request-list-clusters]] | GET | /v2/kafka |
 | [[Kafka Cluster Detail|http-request-kafka-cluster-detail]] | GET | /v2/kafka/(cluster) |
 | [[List Consumers|http-request-list-consumers]] | GET | /v2/kafka/(cluster)/consumer |
