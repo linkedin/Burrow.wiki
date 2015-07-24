@@ -22,6 +22,7 @@ The rules are only evaluated against groups and partitions for which we have a f
 For the following examples, the header (W1, W2, W3, etc.) indicates the stored offset information within the window, from oldest to newest. The offset and lag are the committed offset and calculated lag for that interval, and the timestamp is a relative number of seconds from an arbitrary time (T+60 is our base time plus 60 seconds)
 **Example 1**
 For partition 0 of topicA, our group has the following stored offsets:
+
 |  | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Offset** | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 |
@@ -33,6 +34,7 @@ This partition is considered to be OK based on evaluation of rule #1 (the lag wa
 
 **Example 2**
 For partition 0 of topicA, our group has the following stored offsets:
+
 |  | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Offset** | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
@@ -44,6 +46,7 @@ This partition is considered to be in a STALLED state, and the consumer status w
 
 **Example 3**
 For partition 0 of topicA, our group has the following stored offsets:
+
 |  | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Offset** | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 |
@@ -55,6 +58,7 @@ This partition is considered to be in a WARNING state, based on evaluation of ru
 
 **Example 4**
 For partition 0 of topicA, our group has the following stored offsets:
+
 |  | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Offset** | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 |
