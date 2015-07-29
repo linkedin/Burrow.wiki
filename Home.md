@@ -9,4 +9,4 @@ Here lives the documentation on Burrow, your friendly consumer lag monitor for A
   * [[HTTP Notifier|HTTP-Notifier]]
 * [[Known Issues|Known-Issues]]
 * [[Upcoming Work|Upcoming-Work]]
-
+* [[Associated Projects|Associated-Projects]]
