@@ -18,6 +18,7 @@ The table below lists all of the supported HTTP requests and links to a detailed
 | [[List Clusters|http-request-list-clusters]] | GET | /v2/kafka |
 | [[Kafka Cluster Detail|http-request-kafka-cluster-detail]] | GET | /v2/kafka/(cluster) |
 | [[List Consumers|http-request-list-consumers]] | GET | /v2/kafka/(cluster)/consumer |
+| [[Remove Consumer Group|http-request-remove-consumer-group]] | DELETE | /v2/kafka/(cluster)/consumer/(group) |
 | [[List Consumer Topics|http-request-list-consumer-topics]] | GET | /v2/kafka/(cluster)/consumer/(group)/topic |
 | [[Consumer Topic Detail|http-request-consumer-topic-detail]] | GET | /v2/kafka/(cluster)/consumer/(group)/topic/(topic) |
 | [[Consumer Group Status|http-request-consumer-group-status]] | GET | /v2/kafka/(cluster)/consumer/(group)/status |
