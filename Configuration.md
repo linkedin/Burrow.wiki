@@ -103,7 +103,7 @@ port=8000
 
 
 ##Email Notifier
-Configuration for the email notifier is covered on the [[Email Notifier|Email-Notifiers]] page.
+Configuration for the email notifier is covered on the [[Email Notifier|Email-Notifier]] page.
 
 ##HTTP Notifier
 Configuration for the HTTP notifier is covered on the [[HTTP Notifier|HTTP-Notifier]] page.
