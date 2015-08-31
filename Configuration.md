@@ -32,8 +32,8 @@ lock-path=/burrow/notifier
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
-| hostname | hostname | yes | (none) | The fully qualified domain name of a Zookeeper node. Multiple hostname entries can be provided for redundancy. |
-| port | integer | yes | (none) | The client port number for the Zookeeper ensemble. |
+| hostname | hostname OR hostname:port | yes | (none) | The fully qualified domain name of a Zookeeper node. Multiple hostname entries can be provided for redundancy. |
+| port | integer | no | 2181 | The client port number for the Zookeeper ensemble (used when not specified per-host). |
 | timeout | integer | no | 6 | The connection timeout for Zookeeper sessions, in seconds. This value is also used for the Kafka cluster Zookeeper connections. |
 | lock-path | znode | no | /burrow/notifier | A full path to the znode to use for locking between Burrow instances. The path will be created if it doesn't already exist. |
 
@@ -57,10 +57,10 @@ offsets-topic=__consumer_offsets
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
-| broker | hostname | yes | (none) | The fully qualified domain name of a Kafka broker. Multiple broker entries can be provided for redundancy. |
-| broker-port | integer | yes | (none) | The client port number for the Kafka cluster |
-| zookeeper | hostname | yes | (none) | The fully qualified domain name of a Zookeeper node. Multiple zookeeper entries can be provided for redundancy. |
-| zookeeper-port | integer | yes | (none) | The client port number for the Zookeeper ensemble |
+| broker | hostname OR hostname:port | yes | (none) | The fully qualified domain name of a Kafka broker. Multiple broker entries can be provided for redundancy. |
+| broker-port | integer | no | 9092 | The client port number for the Kafka cluster (used when not specified per-host) |
+| zookeeper | hostname OR hostname:port | yes | (none) | The fully qualified domain name of a Zookeeper node. Multiple zookeeper entries can be provided for redundancy. |
+| zookeeper-port | integer | no | 2181 | The client port number for the Zookeeper ensemble (used when not specified per-host) |
 | zookeeper-path | znode | yes | (none) | The full path to the znode that is the root for the Kafka cluster. If Kafka is configured with a chroot path for Zookeeper, "/" will specify the root znode. |
 | offsets-topic | string | no | __consumer_offsets | The name of the consumer offsets topic. This should not need to be specified at all. |
 
