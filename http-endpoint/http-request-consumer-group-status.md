@@ -4,8 +4,12 @@ Consumer Group Status
 ###Usage
 This endpoint returns the current status of the consumer group, based on evaluation of all partitions it consumes. The evaluation is performed on request, and the result is calculated based on the [[consumer lag evaluation rules|Consumer-Lag-Evaluation-Rules]].
 
+There are two versions of this request. The endpoint "/status" will return an object that only includes the partitions that are in a bad state. The endpoint "/lag" will return an object that includes all partitions for the consumer, regardless of the evaluated state of the partition. The second version can be used for full reporting of consumer message lag on all partitions.
+
 ###URL path
 GET /v2/kafka/(cluster)/consumer/(group)/status
+or
+GET /v2/kafka/(cluster)/consumer/(group)/lag
 
 ###Parameters
 | Name | Format | Description |
@@ -25,6 +29,21 @@ The response contains an `status` key whose value is a map containing the result
     "group": "groupname",
     "status": "WARN",
     "complete": true,
+    "maxlag": {
+      "topic": "topicA",
+      "partition": 0,
+      "status": "WARN",
+      "start": {
+        "offset": 823889,
+        "timestamp": 1432423256000,
+        "lag": 20
+      }
+      "end": {
+        "offset": 824743,
+        "timestamp": 1432423796000,
+        "lag": 25
+      }
+    }
     "partitions": [
       {
         "topic": "topicA",
@@ -54,6 +73,8 @@ The `status` fields are a short string describing the status of either the group
 * **ERR** - The group is in an error state. For example, the offsets have stopped for one or more partitions but lag is non-zero
 * **STOP** - The partition has stopped. For example, the offsets have not been committed in a log period of time
 * **STALL** - The partition has stalled. For example, the offsets are being committed, but they are not changing and the lag is non-zero
+
+The `maxlag` field is either null, if the consumer group is not yet complete, or it contains a partition status object that describes the partition that currently has the highest ending lag.
 
 ###Possible errors
 * Cluster Not Found
