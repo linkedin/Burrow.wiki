@@ -1,5 +1,5 @@
 #Overview
-Burrow is a monitoring tool for keeping track of consumer lag in Apache Kafka. It is designed to monitor every consumer group that is committing offsets to Kafka (as opposed to consumers that are using Zookeeper offsets, which are not currently tracked), and to monitor every topic and partition consumed by those groups. This provides a comprehensive view of consumer status.
+Burrow is a monitoring tool for keeping track of consumer lag in Apache Kafka. It is designed to monitor every consumer group that is committing offsets to either Kafka or Zookeeper, and to monitor every topic and partition consumed by those groups. This provides a comprehensive view of consumer status.
 
 Burrow also provides several HTTP request endpoints for getting information about the Kafka cluster and consumers, separate from the lag status. This can be very useful for creating applications that assist with managing your Kafka clusters when it is not convenient (or possible) to run a Java Kafka client.
 
@@ -15,7 +15,7 @@ The standard Kafka consumer does have a built-in metric to track MaxLag. While t
   The only official Kafka client is the Java client, and this is the only client that has the metric available. It can certainly be worked into other clients, but then you have to worry about subtle differences in measurement and collection of the metric.
 
 #How Does It Work?
-Burrow runs a Kafka client that consumes the \_\_consumer\_offsets topic, which is a special internal topic where all consumer offset commits are stored. This provides a stream of every consumer's status. Additionally, Burrow periodically queries all the brokers in the cluster for the current HEAD offset (the most recent offset). Upon demand, via the [[HTTP endpoint|HTTP-Endpoint]], or on a set interval determined by the [[notifiers|Burrow-Notifiers]], the status of each consumer group is calculated to determine if it is OK or having problems.
+Burrow runs a Kafka client that consumes the \_\_consumer\_offsets topic, which is a special internal topic where all consumer offset commits are stored. This provides a stream of every consumer's status for consumers that commit offsets to Kafka. It also periodically scans the consumers tree in Zookeeper and gathers offsets from consumers that commit offsets there. Additionally, Burrow periodically queries all the brokers in the cluster for the current HEAD offset (the most recent offset). Upon demand, via the [[HTTP endpoint|HTTP-Endpoint]], or on a set interval determined by the [[notifiers|Burrow-Notifiers]], the status of each consumer group is calculated to determine if it is OK or having problems.
 
 For more information about the specific rules on evaluation, review the [[Consumer Lag Evaluation Rules|Consumer-Lag-Evaluation-Rules]] page.
 
