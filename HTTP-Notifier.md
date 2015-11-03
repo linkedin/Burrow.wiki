@@ -10,6 +10,8 @@ extra=field1=custom information
 extra=field2=special info to pass to template
 template-post=config/default-http-post.tmpl
 template-delete=config/default-http-delete.tmpl
+timeout=5
+keepalive=30
 ```
 
 | Key | Value Type | Default Value | Description |
@@ -19,6 +21,8 @@ template-delete=config/default-http-delete.tmpl
 | extra | string=string | (none) | An extra field to be provided to the templates. The first string is the key, and the second is the value. They are separated by an = sign (no spaces). Multiple extra values can be provided. |
 | template-post | path to file | (none) | The location of the template to use for POST requests. The path is relative to the directory Burrow is started in. |
 | template-delete | path to file | (none) | The location of the template to use for DELETE requests. If no template is provided, no DELETE requests are sent. The path is relative to the directory Burrow is started in. |
+| timeout | integer | 0 | The number of seconds after which outbound HTTP requests will timeout. A value of zero means no timeout. |
+| keepalive | integer | 0 | The number of seconds an outbound HTTP request will be kept open and reused for. A value of zero means no keepalive. |
 
 ##Request Templates
 The request body that is sent is with each HTTP request is formatted according to the templates specified. A default template is provided as part of the Burrow distribution in the [[config/default-http-post.tmpl|Default-Template-for-HTTP-POST]] and [[config/default-http-delete.tmpl|Default-Template-for-HTTP-DELETE]] files. The template format is the standard [Golang text template](http://golang.org/pkg/text/template/). There are several good posts available on how to compose Golang templates:
