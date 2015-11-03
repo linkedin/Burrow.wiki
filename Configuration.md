@@ -53,6 +53,7 @@ zookeeper=zkhost02.example.com
 zookeeper=zkhost03.example.com
 zookeeper-port=2181
 zookeeper-path=/kafka-cluster
+zookeeper-offsets=true
 offsets-topic=__consumer_offsets
 ```
 | Key | Value Type | Required | Default Value | Description |
@@ -62,6 +63,7 @@ offsets-topic=__consumer_offsets
 | zookeeper | hostname OR hostname:port | yes | (none) | The fully qualified domain name of a Zookeeper node. Multiple zookeeper entries can be provided for redundancy. |
 | zookeeper-port | integer | no | 2181 | The client port number for the Zookeeper ensemble (used when not specified per-host) |
 | zookeeper-path | znode | yes | (none) | The full path to the znode that is the root for the Kafka cluster. If Kafka is configured with a chroot path for Zookeeper, "/" will specify the root znode. |
+| zookeeper-offsets | boolean | no | false | Selects whether or not Zookeeper committed offsets for this Kafka cluster are collected |
 | offsets-topic | string | no | __consumer_offsets | The name of the consumer offsets topic. This should not need to be specified at all. |
 
 
@@ -82,11 +84,17 @@ The \[lagcheck\] heading holds configurations regarding the internal lag checkin
 [lagcheck]
 intervals=10
 expire-group=604800
+min-distance=1
+zookeeper-interval=60
+zk-group-refresh=300
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
 | intervals | integer | no | 10 | How many consumer offsets to store for a partition. This determines the window over which to evaluate consumer lag. |
 | expire-group | integer | no | 604800 | How long to wait, in seconds, after a consumer has stopped committing offsets to remove it from Burrow's monitoring. |
+| min-distance | integer | no | 1 | The minimum interval, in seconds, allowed between consumer offset commits. Commits under this interval are ignored. |
+| zookeeper-interval | integer | no | 60 | How frequently, in seconds, to scan Zookeeper committed offsets for clusters that are configured for ZK offsets. |
+| zk-group-refresh | integer | no | 300 | How frequently, in seconds, to refresh the list of consumer groups for which Zookeeper offsets are collected. |
 
 
 ##HTTPServer
