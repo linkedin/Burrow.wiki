@@ -106,7 +106,7 @@ port=8000
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
-| server | boolean | no | false | If set to true (or a value equivalent to true, such as "on"), the HTTP server is enabled. |
+| server | boolean | no | true | If set to true (or a value equivalent to true, such as "on"), the HTTP server is enabled. |
 | port | integer | no | (none) | The TCP port number to run the HTTP server on. Required if the HTTP server is enabled. |
 
 
