@@ -67,6 +67,23 @@ offsets-topic=__consumer_offsets
 | offsets-topic | string | no | __consumer_offsets | The name of the consumer offsets topic. This should not need to be specified at all. |
 
 
+##Storm
+The \[storm\] heading specifies a single Storm cluster for Burrow to monitor through Zookeeper offsets. The subheading ("local" in the example below) is the name of the *Kafka* cluster that this Storm cluster maps to, and is used to identify it in HTTP requests and notifications. Multiple \[storm\] headings can be specified to provide for monitoring many Storm clusters with one Burrow instance.
+```
+[storm "local"]
+zookeeper=zkhost01.example.com
+zookeeper=zkhost02.example.com
+zookeeper=zkhost03.example.com
+zookeeper-port=2181
+zookeeper-path=/storm-cluster
+```
+| Key | Value Type | Required | Default Value | Description |
+| --- | ---------- | -------- | ------------- | ----------- |
+| zookeeper | hostname OR hostname:port | yes | (none) | The fully qualified domain name of a Zookeeper node. Multiple zookeeper entries can be provided for redundancy. |
+| zookeeper-port | integer | no | 2181 | The client port number for the Zookeeper ensemble (used when not specified per-host) |
+| zookeeper-path | znode | yes | (none) | The full path to the znode that is the root for the Storm cluster. If Storm is configured with a chroot path for Zookeeper, "/" will specify the root znode. |
+
+
 ##Tickers
 The \[tickers\] heading holds configurations regarding how often to execute certain actions.
 ```
