@@ -9,9 +9,9 @@ For bad requests, Burrow will return an appropriate HTTP status code in the 400 
   "request": {
     "uri": "/path/to/request",
     "host": "responding.host.example.com",
-    "cluster": "cluster name if used in request",
-    "group": "group name if used in request",
-    "topic": "topic name if used in request",
+    "cluster": "",
+    "group": "",
+    "topic": "",
   }
 }
 ```
