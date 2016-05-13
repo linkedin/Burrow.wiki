@@ -26,7 +26,14 @@ The response contains an `offsets` key whose value is a list of partition offset
     2898892,
     3902933,
     2328823
-  ]
+  ],
+  "request": {
+    "uri": "/v2/kafka/clustername/consumer/groupname/topic/topicname",
+    "host": "responding.host.example.com",
+    "cluster": "clustername",
+    "group": "groupname",
+    "topic": "topicname",
+  }
 }
 ```
 
