@@ -23,7 +23,14 @@ The response contains a `topics` key whose value is a list of topic names:
   "topics": [
     "topicA",
     "topicB"
-  ]
+  ],
+  "request": {
+    "uri": "/v2/kafka/clustername/consumer/groupname/topic",
+    "host": "responding.host.example.com",
+    "cluster": "clustername",
+    "group": "groupname",
+    "topic": "",
+  }
 }
 ```
 
