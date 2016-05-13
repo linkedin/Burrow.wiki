@@ -22,7 +22,14 @@ The response contains a `consumers` key whose value is a list of group names:
   "consumers": [
     "group1",
     "group2"
-  ]
+  ],
+  "request": {
+    "uri": "/v2/kafka/clustername/consumer",
+    "host": "responding.host.example.com",
+    "cluster": "clustername",
+    "group": "",
+    "topic": "",
+  }
 }
 ```
 
