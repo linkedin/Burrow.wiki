@@ -62,6 +62,13 @@ The response contains an `status` key whose value is a map containing the result
       }
       ...
     ]
+  },
+  "request": {
+    "uri": "/v2/kafka/clustername/consumer/groupname/status",
+    "host": "responding.host.example.com",
+    "cluster": "clustername",
+    "group": "groupname",
+    "topic": "",
   }
 }
 ```
