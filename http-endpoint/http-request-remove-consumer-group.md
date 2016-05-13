@@ -23,6 +23,13 @@ The response is either a 404 if the consumer group is unknown, or a 200 otherwis
   "error": false,
   "message": "consumer group removed",
   "result": {},
+  "request": {
+    "uri": "/v2/kafka/clustername/consumer/groupname",
+    "host": "responding.host.example.com",
+    "cluster": "clustername",
+    "group": "groupname",
+    "topic": "",
+  }
 }
 ```
 ###Possible errors
