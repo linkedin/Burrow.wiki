@@ -34,6 +34,13 @@ The response contains a `cluster` key whose value is an object:
     "broker_port": 10251,
     "zookeeper_port": 2181,
     "offsets_topic": "__consumer_offsets"
+  },
+  "request": {
+    "uri": "/v2/kafka/clustername",
+    "host": "responding.host.example.com",
+    "cluster": "clustername",
+    "group": "",
+    "topic": "",
   }
 }
 ```
