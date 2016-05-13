@@ -20,7 +20,14 @@ The response contains a `clusters` key whose value is a list of cluster names:
   "clusters": [
     "clustername1",
     "clustername2"
-  ]
+  ],
+  "request": {
+    "uri": "/v2/kafka",
+    "host": "responding.host.example.com",
+    "cluster": "",
+    "group": "",
+    "topic": "",
+  }
 }
 ```
 
