@@ -83,6 +83,15 @@ The `status` fields are a short string describing the status of either the group
 
 The `maxlag` field is either null, if the consumer group is not yet complete, or it contains a partition status object that describes the partition that currently has the highest ending lag.
 
+Partition objects contain detailed information about a single partition and offset commits. This includes the following fields:
+* `topic` - the topic name
+* `partition` - the numeric partition ID
+* `status` - the status string (as described above) for this partition
+* `start` - the first offset (oldest) in the interval that Burrow is storing for this partition
+* `end` - the last offset (youngest) in the interval
+
+The `start` and `end` objects are exactly the same. They contain a `timestamp` for the offset commit, the numeric `offset` committed, and the `lag` that was calculated for the partition at the time of the offset commit.
+
 ###Possible errors
 * Cluster Not Found
   If an unknown cluster name is provided, a 404 error will be returned with a JSON response body.
