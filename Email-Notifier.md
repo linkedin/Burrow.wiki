@@ -27,7 +27,7 @@ template=config/default-email.tmpl
 ###Email Notifier Configuration
 Multiple email notifiers can be configured in the Burrow configuration file. Each notifier configuration resides in its own section. The section heading specifies the email address to send notifications to (in the example below, notifications are sent to bofh@example.com). An example email notifier configuration looks like this:
 ```
-[email "bofh@example.com"]
+[emailnotifier "bofh@example.com"]
 group=local,critical-consumer-group
 group=local,other-consumer-group
 interval=60
