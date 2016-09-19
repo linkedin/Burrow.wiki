@@ -25,12 +25,13 @@ template=config/default-email.tmpl
 | template | path to file | (none) | The location of the template to use for email messages. The path is relative to the directory Burrow is started in. |
 
 ###Email Notifier Configuration
-Multiple email notifiers can be configured in the Burrow configuration file. Each notifier configuration resides in its own section. The section heading specifies the email address to send notifications to (in the example below, notifications are sent to bofh@example.com). An example email notifier configuration looks like this:
+Multiple email notifiers can be configured in the Burrow configuration file. Each notifier configuration resides in its own section. The notifier must be set to enable=true in order to be execute. The section heading specifies the email address to send notifications to (in the example below, notifications are sent to bofh@example.com). An example email notifier configuration looks like this:
 ```
 [emailnotifier "bofh@example.com"]
 group=local,critical-consumer-group
 group=local,other-consumer-group
 interval=60
+enable=true
 ```
 
 | Key | Value Type | Default Value | Description |
