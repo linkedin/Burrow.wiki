@@ -38,6 +38,7 @@ enable=true
 | --- | ---------- | ------------- | ----------- |
 | group | string,string | (none) | Two strings, comma-separated (no spaces) which list the Kafka cluster name and consumer group to monitor. You can provide as many group keys as desired for each section. |
 | interval | integer | (none) | The number of seconds between checking each consumer group. This is also how often an email is sent out when there is a problem. |
+| enable | boolean | false | Boolean to enable/disable the email notifier. For the notifier to send emails enable has to be set to true. |
 
 ##Email Templates
 The email that is sent is formatted according to the template specified in the \[smtp\] configuration section. A default template is provided as part of the Burrow distribution in the [[config/default-email.tmpl|Default-Template-for-Email]] file. The template format is the standard [Golang text template](http://golang.org/pkg/text/template/). There are several good posts available on how to compose Golang templates:
