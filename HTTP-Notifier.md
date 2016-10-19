@@ -8,6 +8,8 @@ url=http://notification.server.example.com:9000/v1/alert
 interval=60
 extra=field1=custom information
 extra=field2=special info to pass to template
+send-delete=true
+post-threshold=2
 template-post=config/default-http-post.tmpl
 template-delete=config/default-http-delete.tmpl
 timeout=5
@@ -19,6 +21,7 @@ keepalive=30
 | url | url | (none) | The HTTP endpoint to connect to. This URL is used for both POST and DELETE requests |
 | interval | integer | (none) | The number of seconds between checking the consumer groups. This is also how often updates are sent to the HTTP endpoint. |
 | extra | string=string | (none) | An extra field to be provided to the templates. The first string is the key, and the second is the value. They are separated by an = sign (no spaces). Multiple extra values can be provided. |
+| post-threshold | int | 2 | The level at which to send HTTP notifier requests. 1, 2, 3 |
 | template-post | path to file | (none) | The location of the template to use for POST requests. The path is relative to the directory Burrow is started in. |
 | template-delete | path to file | (none) | The location of the template to use for DELETE requests. If no template is provided, no DELETE requests are sent. The path is relative to the directory Burrow is started in. |
 | timeout | integer | 0 | The number of seconds after which outbound HTTP requests will timeout. A value of zero means no timeout. |
