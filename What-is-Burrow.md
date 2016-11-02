@@ -8,7 +8,7 @@ The standard Kafka consumer does have a built-in metric to track MaxLag. While t
 * MaxLag must be monitored on every consumer
   The MaxLag metric must be collected from every consumer. These metrics have to be collated and interpreted separately.
 * MaxLag is only valid when the consumer is live
-  The metric is reported by the consumer itself. If ithe consumer is not running, no metric is available.
+  The metric is reported by the consumer itself. If the consumer is not running, no metric is available.
 * MaxLag is not objective
   Because the consumer itself reports the metric, MaxLag cannot be an objective measure of consumer lag. The consumer measures it after fetching messages, so if there is any problem with consuming, an incorrect value can be reported.
 * MaxLag is only provided by the Java client
