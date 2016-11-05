@@ -37,7 +37,7 @@ The response contains an `status` key whose value is a map containing the result
         "offset": 823889,
         "timestamp": 1432423256000,
         "lag": 20
-      }
+      },
       "end": {
         "offset": 824743,
         "timestamp": 1432423796000,
