@@ -4,26 +4,37 @@ The HTTP notifier is used to send POST requests to an external endpoint, such as
 The configuration for the HTTP notifier is specified under a heading \[httpnotifier\]. This is where you configure the URL to connect to, as well as the templates to use for POST and DELETE request bodies. You can also specify extra fields that are provided to the template. An example HTTP notifier configuration looks like this:
 ```
 [httpnotifier]
+; HTTP request for opening alert
 url=http://notification.server.example.com:9000/v1/alert
+method=POST
+template-post=config/default-http-post.tmpl
+
+; HTTP request for closing alert
+send-delete=true
+url-delete=http://notification.server.example.com:9000/v1/alert
+method-delete=DELETE
+template-delete=config/default-http-delete.tmpl
+
+; Other options
 interval=60
 extra=field1=custom information
 extra=field2=special info to pass to template
-send-delete=true
 post-threshold=2
-template-post=config/default-http-post.tmpl
-template-delete=config/default-http-delete.tmpl
 timeout=5
 keepalive=30
 ```
 
 | Key | Value Type | Default Value | Description |
 | --- | ---------- | ------------- | ----------- |
-| url | url | (none) | The HTTP endpoint to connect to. This URL is used for both POST and DELETE requests |
+| url | url | (none) | The HTTP endpoint to connect to when opening alerts. |
+| url-delete | url | same as url | The HTTP endpoint to connect to when closing alerts. When not specified, the value of `url` is used |
 | interval | integer | (none) | The number of seconds between checking the consumer groups. This is also how often updates are sent to the HTTP endpoint. |
 | extra | string=string | (none) | An extra field to be provided to the templates. The first string is the key, and the second is the value. They are separated by an = sign (no spaces). Multiple extra values can be provided. |
 | post-threshold | int | 2 | The level at which to send HTTP notifier requests. 1, 2, 3 |
-| template-post | path to file | (none) | The location of the template to use for POST requests. The path is relative to the directory Burrow is started in. |
-| template-delete | path to file | (none) | The location of the template to use for DELETE requests. If no template is provided, no DELETE requests are sent. The path is relative to the directory Burrow is started in. |
+| method | http method | POST | HTTP method to use when opening alerts. |
+| method-delete | http method | DELETE | HTTP method to use when closing alerts. |
+| template-post | path to file | (none) | The location of the template to use for opening alerts. The path is relative to the directory Burrow is started in. |
+| template-delete | path to file | (none) | The location of the template to use for closing alerts. If no template is provided, no closing requests are sent. The path is relative to the directory Burrow is started in. |
 | timeout | integer | 0 | The number of seconds after which outbound HTTP requests will timeout. A value of zero means no timeout. |
 | keepalive | integer | 0 | The number of seconds an outbound HTTP request will be kept open and reused for. A value of zero means no keepalive. |
 
