@@ -120,11 +120,15 @@ The \[httpserver\] heading configures the HTTP endpoint in Burrow.
 [httpserver]
 server=on
 port=8000
+; Alternately, use listen
+; listen=host:port
+; listen=host2:port2
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
 | server | boolean | no | false | If set to true (or a value equivalent to true, such as "on"), the HTTP server is enabled. |
-| port | integer | no | (none) | The TCP port number to run the HTTP server on. Required if the HTTP server is enabled. |
+| port | integer | no | (none) | The TCP port number to run the HTTP server on. Either `port` or `listen` is required if the HTTP server is enabled, but specifying both is not allowed. |
+| listen | string | no | (none) | Listen address to use, in `host:port` format. May be specified multiple times to listen on multiple addresses. Either `port` or `listen` is required if the HTTP server is enabled, but specifying both is not allowed. |
 
 
 ##Email Notifier
