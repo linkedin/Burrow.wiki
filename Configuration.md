@@ -83,6 +83,16 @@ zookeeper-path=/storm-cluster
 | zookeeper-port | integer | no | 2181 | The client port number for the Zookeeper ensemble (used when not specified per-host) |
 | zookeeper-path | znode | yes | (none) | The full path to the znode that is the root for the Storm cluster. If Storm is configured with a chroot path for Zookeeper, "/" will specify the root znode. Multiple paths can be provided for when consumers write their offsets to different locations. |
 
+##Notify center
+The \[notify\] heading holds configuration regarding the notification center.
+```
+[notify]
+interval=10
+```
+
+| Key | Value Type | Required | Default Value | Description |
+| --- | ---------- | -------- | ------------- | ----------- |
+| interval| integer | no | 10 | The interval to check for consumer group status |
 
 ##Tickers
 The \[tickers\] heading holds configurations regarding how often to execute certain actions.
