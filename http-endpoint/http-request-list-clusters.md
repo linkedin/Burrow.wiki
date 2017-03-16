@@ -1,17 +1,17 @@
-###Name
+### Name
 List Clusters
 
-###Usage
+### Usage
 This endpoint returns a list of the Kafka clusters that Burrow is configured with. The response is the same regardless of which URL path is used.
 
-###URL path
+### URL path
 GET /v2/kafka
 GET /v2/zookeeper
 
-###Parameters
+### Parameters
 None
 
-###Response
+### Response
 The response contains a `clusters` key whose value is a list of cluster names:
 ```json
 {
