@@ -1,18 +1,18 @@
-###Name
+### Name
 Kafka Cluster Detail
 
-###Usage
+### Usage
 This endpoint returns detailed information about a single cluster, specified in the URL. This will include a list of the brokers and zookeepers that Burrow is aware of.
 
-###URL path
+### URL path
 GET /v2/kafka/(cluster)
 
-###Parameters
+### Parameters
 | Name | Format | Description |
 | ---- | ------ | ----------- |
 | cluster | string | The name of a Kafka cluster, as returned by the [[List Clusters|http-request-list-clusters]] request. |
 
-###Response
+### Response
 The response contains a `cluster` key whose value is an object:
 ```json
 {
@@ -45,7 +45,7 @@ The response contains a `cluster` key whose value is an object:
 }
 ```
 
-###Possible errors
+### Possible errors
 * Cluster Not Found
   If an unknown cluster name is provided, a 404 error will be returned with a JSON response body.
 * JSON Encoding Error
