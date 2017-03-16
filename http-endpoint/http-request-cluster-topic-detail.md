@@ -1,20 +1,20 @@
-###Name
+### Name
 Cluster Topic Detail
 
-###Usage
+### Usage
 This endpoint returns the HEAD offsets for each partition in the specified topic, as retrieved from the brokers. Note that these brokers may be up to the number of seconds old specified by the broker-offsets configuration parameter.
 
-###URL path
+### URL path
 GET /v2/kafka/(cluster)/topic/(topic)
 
-###Parameters
+### Parameters
 | Name | Format | Description |
 | ---- | ------ | ----------- |
 | cluster | string | The name of a Kafka cluster, as returned by the [[List Clusters|http-request-list-clusters]] request. |
 | topic | string | The name of a Kafka topic consumed by the group, as returned by the [[List Consumer Topics|http-request-list-consumer-topics]] request. |
 
 
-###Response
+### Response
 The response contains an `offsets` key whose value is a list of partition offsets:
 ```json
 {
@@ -36,7 +36,7 @@ The response contains an `offsets` key whose value is a list of partition offset
 }
 ```
 
-###Possible errors
+### Possible errors
 * Cluster Not Found
   If an unknown cluster name is provided, a 404 error will be returned with a JSON response body.
 * Topic Not Found
