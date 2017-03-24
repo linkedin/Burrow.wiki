@@ -1,24 +1,24 @@
-###Name
+### Name
 Consumer Group Status
 
-###Usage
+### Usage
 This endpoint returns the current status of the consumer group, based on evaluation of all partitions it consumes. The evaluation is performed on request, and the result is calculated based on the [[consumer lag evaluation rules|Consumer-Lag-Evaluation-Rules]].
 
 There are two versions of this request. The endpoint "/status" will return an object that only includes the partitions that are in a bad state. The endpoint "/lag" will return an object that includes all partitions for the consumer, regardless of the evaluated state of the partition. The second version can be used for full reporting of consumer message lag on all partitions.
 
-###URL path
+### URL path
 GET /v2/kafka/(cluster)/consumer/(group)/status
 or
 GET /v2/kafka/(cluster)/consumer/(group)/lag
 
-###Parameters
+### Parameters
 | Name | Format | Description |
 | ---- | ------ | ----------- |
 | cluster | string | The name of a Kafka cluster, as returned by the [[List Clusters|http-request-list-clusters]] request. |
 | group | string | The name of a Kafka consumer group, as returned by the [[List Consumers|http-request-list-consumers]] request. |
 
 
-###Response
+### Response
 The response contains an `status` key whose value is a map containing the results and details on which partitions are not in a good state:
 ```json
 {
@@ -92,7 +92,7 @@ Partition objects contain detailed information about a single partition and offs
 
 The `start` and `end` objects are exactly the same. They contain a `timestamp` for the offset commit, the numeric `offset` committed, and the `lag` that was calculated for the partition at the time of the offset commit.
 
-###Possible errors
+### Possible errors
 * Cluster Not Found
   If an unknown cluster name is provided, a 404 error will be returned with a JSON response body.
 * Group Not Found
