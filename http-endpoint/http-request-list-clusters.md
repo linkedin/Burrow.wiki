@@ -31,7 +31,7 @@ The response contains a `clusters` key whose value is a list of cluster names:
 }
 ```
 
-###Possible errors
+### Possible errors
 * JSON Encoding Error
   If there is a failure encoding the JSON response, a 500 error will be returned with a JSON response body.
 
