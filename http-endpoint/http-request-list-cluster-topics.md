@@ -1,19 +1,19 @@
-###Name
+### Name
 List Cluster Topics
 
-###Usage
+### Usage
 This endpoint returns a list of the topics in the specified Kafka cluster.
 
-###URL path
+### URL path
 GET /v2/kafka/(cluster)/topic
 
-###Parameters
+### Parameters
 | Name | Format | Description |
 | ---- | ------ | ----------- |
 | cluster | string | The name of a Kafka cluster, as returned by the [[List Clusters|http-request-list-clusters]] request. |
 
 
-###Response
+### Response
 The response contains a `topics` key whose value is a list of topic names:
 ```json
 {
@@ -33,7 +33,7 @@ The response contains a `topics` key whose value is a list of topic names:
 }
 ```
 
-###Possible errors
+### Possible errors
 * Cluster Not Found
   If an unknown cluster name is provided, a 404 error will be returned with a JSON response body.
 * JSON Encoding Error
