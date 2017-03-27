@@ -1,13 +1,13 @@
-###Name
+### Name
 Consumer Topic Detail
 
-###Usage
+### Usage
 This endpoint returns the most recent offsets for each partition in the specified topic, as committed by the specified consumer group.
 
-###URL path
+### URL path
 GET /v2/kafka/(cluster)/consumer/(group)/topic/(topic)
 
-###Parameters
+### Parameters
 | Name | Format | Description |
 | ---- | ------ | ----------- |
 | cluster | string | The name of a Kafka cluster, as returned by the [[List Clusters|http-request-list-clusters]] request. |
@@ -15,7 +15,7 @@ GET /v2/kafka/(cluster)/consumer/(group)/topic/(topic)
 | topic | string | The name of a Kafka topic consumed by the group, as returned by the [[List Consumer Topics|http-request-list-consumer-topics]] request. |
 
 
-###Response
+### Response
 The response contains an `offsets` key whose value is a list of partition offsets:
 ```json
 {
@@ -37,7 +37,7 @@ The response contains an `offsets` key whose value is a list of partition offset
 }
 ```
 
-###Possible errors
+### Possible errors
 * Cluster Not Found
   If an unknown cluster name is provided, a 404 error will be returned with a JSON response body.
 * Group Not Found
