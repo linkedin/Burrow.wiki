@@ -1,22 +1,22 @@
-###Name
+### Name
 Remove Consumer Group
 
-###Usage
+### Usage
 This endpoint removes the offsets for a single consumer group from a cluster. This is useful in the case where the topic list for a consumer has changed, and
 Burrow believes the consumer is consuming topics that it no longer is. The consumer group will be removed, but it will automatically be repopulated if the
 consumer is continuing to commit offsets.
 
-###URL path
+### URL path
 DELETE /v2/kafka/(cluster)/consumer/(group)
 
-###Parameters
+### Parameters
 | Name | Format | Description |
 | ---- | ------ | ----------- |
 | cluster | string | The name of a Kafka cluster, as returned by the [[List Clusters|http-request-list-clusters]] request. |
 | group | string | The name of a Kafka consumer group, as returned by the [[List Consumers|http-request-list-consumers]] request. |
 
 
-###Response
+### Response
 The response is either a 404 if the consumer group is unknown, or a 200 otherwise:
 ```json
 {
@@ -32,7 +32,7 @@ The response is either a 404 if the consumer group is unknown, or a 200 otherwis
   }
 }
 ```
-###Possible errors
+### Possible errors
 * Cluster Not Found
   If an unknown cluster name is provided, a 404 error will be returned with a JSON response body.
 * Group Not Found
