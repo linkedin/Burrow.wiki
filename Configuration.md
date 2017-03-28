@@ -1,6 +1,6 @@
 The Burrow configuration file is an INI-style config, specifically of the flavor understood by the [gcfg](https://code.google.com/p/gcfg/) module for Golang. The configuration is organized into several subheadings. There is an example configuration file in the "config" directory of the Burrow distribution.
 
-##General
+## General
 The \[general\] configuration heading covers the location of log and PID files, as well as some shared configuration for Kafka clusters.
 ```
 [general]
@@ -19,7 +19,7 @@ group-blacklist=^(console-consumer-|python-kafka-consumer-).*$
 | group-blacklist | regular expression | no | (none) | If specified, consumer group names that match this RE are ignored |
 
 
-##Zookeeper
+## Zookeeper
 The \[zookeeper\] heading specifies a Zookeeper ensemble to use in order to provide locking between multiple copies of Burrow. This allows you to run multiple copies of Burrow with only one being allowed to execute the notifiers at any time.
 ```
 [zookeeper]
@@ -38,7 +38,7 @@ lock-path=/burrow/notifier
 | lock-path | znode | no | /burrow/notifier | A full path to the znode to use for locking between Burrow instances. The path will be created if it doesn't already exist. |
 
 
-##Kafka
+## Kafka
 The \[kafka\] heading specifies a single Kafka cluster for Burrow to connect to and monitor. The subheading ("local" in the example below) is the name of the Kafka cluster that is used to identify it in HTTP requests and notifications. Multiple \[kafka\] headings can be specified to provide for monitoring many Kafka clusters with one Burrow instance.
 ```
 [kafka "local"]
@@ -67,7 +67,7 @@ offsets-topic=__consumer_offsets
 | offsets-topic | string | no | __consumer_offsets | The name of the consumer offsets topic. This should not need to be specified at all. |
 
 
-##Storm
+## Storm
 The \[storm\] heading specifies a single Storm cluster for Burrow to monitor through Zookeeper offsets. The subheading ("local" in the example below) is the name of the *Kafka* cluster that this Storm cluster maps to, and is used to identify it in HTTP requests and notifications. Multiple \[storm\] headings can be specified to provide for monitoring many Storm clusters with one Burrow instance.
 ```
 [storm "local"]
@@ -83,7 +83,7 @@ zookeeper-path=/storm-cluster
 | zookeeper-port | integer | no | 2181 | The client port number for the Zookeeper ensemble (used when not specified per-host) |
 | zookeeper-path | znode | yes | (none) | The full path to the znode that is the root for the Storm cluster. If Storm is configured with a chroot path for Zookeeper, "/" will specify the root znode. Multiple paths can be provided for when consumers write their offsets to different locations. |
 
-##Notify center
+## Notify center
 The \[notify\] heading holds configuration regarding the notification center.
 ```
 [notify]
@@ -94,7 +94,7 @@ interval=10
 | --- | ---------- | -------- | ------------- | ----------- |
 | interval| integer | no | 10 | The interval to check for consumer group status |
 
-##Tickers
+## Tickers
 The \[tickers\] heading holds configurations regarding how often to execute certain actions.
 ```
 [tickers]
@@ -105,7 +105,7 @@ broker-offsets=60
 | broker-offsets | integer | no | 60 | How often to refresh the broker HEAD (end of log) offsets for all partitions, in seconds. |
 
 
-##Lagcheck
+## Lagcheck
 The \[lagcheck\] heading holds configurations regarding the internal lag checking algorithm. For more information about how these configurations are used, please see the [[Consumer Lag Evaluation Rules|Consumer-Lag-Evaluation-Rules]] page.
 ```
 [lagcheck]
@@ -124,7 +124,7 @@ zk-group-refresh=300
 | zk-group-refresh | integer | no | 300 | How frequently, in seconds, to refresh the list of consumer groups for which Zookeeper offsets are collected. |
 
 
-##HTTPServer
+## HTTPServer
 The \[httpserver\] heading configures the HTTP endpoint in Burrow.
 ```
 [httpserver]
@@ -141,8 +141,8 @@ port=8000
 | listen | host:port | no | (none) | Listen address to use. May be specified multiple times to listen on multiple addresses. Either `port` option or `listen` option is required if the HTTP server is enabled, but specifying both is not allowed. |
 
 
-##Email Notifier
+## Email Notifier
 Configuration for the email notifier is covered on the [[Email Notifier|Email-Notifier]] page.
 
-##HTTP Notifier
+## HTTP Notifier
 Configuration for the HTTP notifier is covered on the [[HTTP Notifier|HTTP-Notifier]] page.
