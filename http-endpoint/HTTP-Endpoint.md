@@ -1,6 +1,7 @@
 The HTTP Server in Burrow provides a convenient way to interact with both Burrow and the Kafka and Zookeeper clusters. Requests are simple HTTP calls (most of them are GET requests), and all responses are formatted as JSON.
 
-##Error Responses
+## Error Responses
+
 For bad requests, Burrow will return an appropriate HTTP status code in the 400 or 500 range. The response body will contain a JSON object with more detail on the particular error encountered:
 ```json
 {
@@ -16,7 +17,8 @@ For bad requests, Burrow will return an appropriate HTTP status code in the 400 
 }
 ```
 
-##Request Endpoints
+## Request Endpoints
+
 The table below lists all of the supported HTTP requests and links to a detailed page on each one that shows the request and response formats.
 
 | Request | Method | URL Format |
