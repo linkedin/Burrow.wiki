@@ -5,7 +5,7 @@ List Cluster Topics
 This endpoint returns a list of the topics in the specified Kafka cluster.
 
 ### URL path
-GET /v2/kafka/(cluster)/topic
+GET /v3/kafka/(cluster)/topic
 
 ### Parameters
 | Name | Format | Description |
@@ -24,11 +24,8 @@ The response contains a `topics` key whose value is a list of topic names:
     "topicB"
   ],
   "request": {
-    "uri": "/v2/kafka/clustername/topic",
+    "url": "/v3/kafka/clustername/topic",
     "host": "responding.host.example.com",
-    "cluster": "clustername",
-    "group": "",
-    "topic": "",
   }
 }
 ```

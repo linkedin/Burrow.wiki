@@ -5,7 +5,7 @@ List Consumers
 This endpoint returns a list of the consumer groups in the specified Kafka cluster. Note that this may not be a complete list of consumer groups - it is just the consumer groups that Burrow is aware of from offset commits.
 
 ### URL path
-GET /v2/kafka/(cluster)/consumer
+GET /v3/kafka/(cluster)/consumer
 
 ### Parameters
 
@@ -26,11 +26,8 @@ The response contains a `consumers` key whose value is a list of group names:
     "group2"
   ],
   "request": {
-    "uri": "/v2/kafka/clustername/consumer",
+    "url": "/v3/kafka/clustername/consumer",
     "host": "responding.host.example.com",
-    "cluster": "clustername",
-    "group": "",
-    "topic": "",
   }
 }
 ```

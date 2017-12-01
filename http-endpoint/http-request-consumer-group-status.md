@@ -7,9 +7,9 @@ This endpoint returns the current status of the consumer group, based on evaluat
 There are two versions of this request. The endpoint "/status" will return an object that only includes the partitions that are in a bad state. The endpoint "/lag" will return an object that includes all partitions for the consumer, regardless of the evaluated state of the partition. The second version can be used for full reporting of consumer message lag on all partitions.
 
 ### URL path
-GET /v2/kafka/(cluster)/consumer/(group)/status
+GET /v3/kafka/(cluster)/consumer/(group)/status
 or
-GET /v2/kafka/(cluster)/consumer/(group)/lag
+GET /v3/kafka/(cluster)/consumer/(group)/lag
 
 ### Parameters
 | Name | Format | Description |
@@ -28,47 +28,50 @@ The response contains an `status` key whose value is a map containing the result
     "cluster": "clustername",
     "group": "groupname",
     "status": "WARN",
-    "complete": true,
+    "complete": 1.0,
     "maxlag": {
-      "topic": "topicA",
-      "partition": 0,
-      "status": "WARN",
-      "start": {
-        "offset": 823889,
-        "timestamp": 1432423256000,
-        "lag": 20
-      },
+      "complete": 1,
+      "current_lag": 0,
       "end": {
-        "offset": 824743,
-        "timestamp": 1432423796000,
-        "lag": 25
-      }
+        "lag": 25,
+        "offset": 2542,
+        "timestamp": 1511780580382
+      },
+      "owner": "",
+      "partition": 0,
+      "start": {
+        "lag": 20,
+        "offset": 2526,
+        "timestamp": 1511200836090
+      },
+      "status": "WARN",
+      "topic": "topicA"
     },
     "partitions": [
       {
-        "topic": "topicA",
-        "partition": 0,
-        "status": "WARN",
-        "start": {
-          "offset": 823889,
-          "timestamp": 1432423256000,
-          "lag": 20
-        },
+        "complete": 1,
+        "current_lag": 0,
         "end": {
-          "offset": 824743,
-          "timestamp": 1432423796000,
-          "lag": 25
-        }
+          "lag": 25,
+          "offset": 2542,
+          "timestamp": 1511780580382
+        },
+        "owner": "",
+        "partition": 0,
+        "start": {
+          "lag": 20,
+          "offset": 2526,
+          "timestamp": 1511200836090
+        },
+        "status": "WARN",
+        "topic": "topicA"
       }
       ...
     ]
   },
   "request": {
-    "uri": "/v2/kafka/clustername/consumer/groupname/status",
+    "url": "/v3/kafka/clustername/consumer/groupname/status",
     "host": "responding.host.example.com",
-    "cluster": "clustername",
-    "group": "groupname",
-    "topic": "",
   }
 }
 ```
@@ -81,11 +84,14 @@ The `status` fields are a short string describing the status of either the group
 * **STOP** - The partition has stopped. For example, the offsets have not been committed in a log period of time
 * **STALL** - The partition has stalled. For example, the offsets are being committed, but they are not changing and the lag is non-zero
 
-The `maxlag` field is either null, if the consumer group is not yet complete, or it contains a partition status object that describes the partition that currently has the highest ending lag.
+The `maxlag` field contains a partition status object that describes the partition that currently has the highest ending lag.
 
 Partition objects contain detailed information about a single partition and offset commits. This includes the following fields:
 * `topic` - the topic name
 * `partition` - the numeric partition ID
+* `owner` - the client host that owns this partition
+* `complete` - a value between 0 and 1 showing the percentage of information Burrow has on this partition
+* `current_lag` - the current lag for this partition
 * `status` - the status string (as described above) for this partition
 * `start` - the first offset (oldest) in the interval that Burrow is storing for this partition
 * `end` - the last offset (youngest) in the interval

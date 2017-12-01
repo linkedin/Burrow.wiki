@@ -7,7 +7,7 @@ Burrow believes the consumer is consuming topics that it no longer is. The consu
 consumer is continuing to commit offsets.
 
 ### URL path
-DELETE /v2/kafka/(cluster)/consumer/(group)
+DELETE /v3/kafka/(cluster)/consumer/(group)
 
 ### Parameters
 | Name | Format | Description |
@@ -24,11 +24,8 @@ The response is either a 404 if the consumer group is unknown, or a 200 otherwis
   "message": "consumer group removed",
   "result": {},
   "request": {
-    "uri": "/v2/kafka/clustername/consumer/groupname",
+    "url": "/v3/kafka/clustername/consumer/groupname",
     "host": "responding.host.example.com",
-    "cluster": "clustername",
-    "group": "groupname",
-    "topic": "",
   }
 }
 ```

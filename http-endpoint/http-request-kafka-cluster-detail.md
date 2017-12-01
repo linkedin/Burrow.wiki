@@ -5,7 +5,7 @@ Kafka Cluster Detail
 This endpoint returns detailed information about a single cluster, specified in the URL. This will include a list of the brokers and zookeepers that Burrow is aware of.
 
 ### URL path
-GET /v2/kafka/(cluster)
+GET /v3/kafka/(cluster)
 
 ### Parameters
 | Name | Format | Description |
@@ -16,32 +16,27 @@ GET /v2/kafka/(cluster)
 The response contains a `cluster` key whose value is an object:
 ```json
 {
-  "error": false,
-  "message": "cluster detail returned",
-  "cluster": {
-    "brokers": [
-      "kafka01.example.com",
-      "kafka02.example.com",
-      "kafka03.example.com",
-      "kafka04.example.com",
-      "kafka05.example.com"
-    ],
-    "zookeepers": [
-      "zkhost01.example.com",
-      "zkhost02.example.com",
-      "zkhost03.example.com",
-    ],
-    "broker_port": 10251,
-    "zookeeper_port": 2181,
-    "offsets_topic": "__consumer_offsets"
-  },
-  "request": {
-    "uri": "/v2/kafka/clustername",
-    "host": "responding.host.example.com",
-    "cluster": "clustername",
-    "group": "",
-    "topic": "",
-  }
+    "error": false,
+    "message": "cluster module detail returned",
+    "module": {
+        "class-name": "kafka",
+        "client-profile": {
+            "client-id": "burrow-i001",
+            "kafka-version": "0.8",
+            "name": "default"
+        },
+        "offset-refresh": 30,
+        "servers": [
+            "kafka01.example.com:10251",
+            "kafka02.example.com:10251",
+            "kafka03.example.com:10251",
+        ],
+        "topic-refresh": 120
+    },
+    "request": {
+        "host": "responding.host.example.com",
+        "url": "/v3/kafka/tracking"
+    }
 }
 ```
 

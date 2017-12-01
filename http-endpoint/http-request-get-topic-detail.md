@@ -1,11 +1,11 @@
 ### Name
-Cluster Topic Detail
+Get Topic Detail
 
 ### Usage
 This endpoint returns the HEAD offsets for each partition in the specified topic, as retrieved from the brokers. Note that these brokers may be up to the number of seconds old specified by the broker-offsets configuration parameter.
 
 ### URL path
-GET /v2/kafka/(cluster)/topic/(topic)
+GET /v3/kafka/(cluster)/topic/(topic)
 
 ### Parameters
 | Name | Format | Description |
@@ -27,11 +27,8 @@ The response contains an `offsets` key whose value is a list of partition offset
     2328823
   ],
   "request": {
-    "uri": "/v2/kafka/clustername/topic/topicname",
+    "url": "/v3/kafka/clustername/topic/topicname",
     "host": "responding.host.example.com",
-    "cluster": "clustername",
-    "group": "",
-    "topic": "topicname",
   }
 }
 ```
