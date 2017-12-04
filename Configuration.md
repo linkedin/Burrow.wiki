@@ -58,10 +58,26 @@ root-path=/mypath/burrow
 ## Profiles
 Profiles are used to generalize some configurations for the modules. These are items like TLS and SASL configs that may be used in multiple modules, to prevent duplication and error in the configs. While none of these are required, when they are provided they must each have a unique subheading (as described).
 
+### Client Profile
+The \[client-profile\] heading defines profiles that are used for connecting to Kafka clusters. In this section you can group together a client version, TLS config, and a SASL config (both described below), along with a customized client ID string. It must have a _unique_ subheading specified, such as \[client-profile.myprofile\], where "myprofile" is the name it will be referred to as. Multiple subheadings may be specified to have different client configurations.
+```
+[client-profile.myclient]
+kafka-version="0.10.2"
+client-id="burrow-myclient"
+tls="mytlsprofile"
+sasl="mysaslprofile"
+```
+| Key | Value Type | Required | Default Value | Description |
+| --- | ---------- | -------- | ------------- | ----------- |
+| kafka-version | string | yes | 0.8 | The client version of Kafka to support. Valid versions are: 0.8, 0.8.0, 0.8.1, 0.8.2, 0.9, 0.9.0, 0.9.0.0, 0.9.0.1, 0.10, 0.10.0, 0.10.0.0, 0.10.0.1, 0.10.1, 0.10.1.0, 0.10.2, 0.10.2.0, 0.11.0, 0.11.0.1, 0.11.0.2 |
+| client-id | string | no | burrow-lagchecker | A string to be passed to Kafka as the client ID. |
+| tls | string | no | (empty) | If specified, it is the name of a TLS profile to use in this client configuration. |
+| sasl | string | no | (empty | If specified, it is the name of a SASL profile to use in this client configuration. |
+
 ### TLS Profile
 The \[tls\] heading sets up a TLS (or SSL, if you're old school) profile that can be referenced by multiple modules to set up secure connections. It must have a _unique_ subheading specified, such as \[tls.myprofile\], where "myprofile" is the name it will be referred to as. Multiple subheadings may be specified to have different TLS configurations.
 ```
-[tls.myprofile]
+[tls.mytlsprofile]
 certfile="certificate.crt"
 keyfile="keyfile.key"
 cafile="rootcerts.crt"
@@ -78,7 +94,7 @@ no-verify=false
 ### SASL Profile
 The \[sasl\] heading sets up a SASL profile that can be referenced by multiple modules for authenticating a connection. It must have a _unique_ subheading specified, such as \[sasl.myprofile\], where "myprofile" is the name it will be referred to as. Multiple subheadings may be specified to have different SASL configurations.
 ```
-[sasl.myprofile]
+[sasl.mysaslprofile]
 username="myname"
 password="sekrit"
 handshake-first=false
