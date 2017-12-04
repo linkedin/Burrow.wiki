@@ -69,7 +69,7 @@ sasl="mysaslprofile"
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
-| kafka-version | string | yes | 0.8 | The client version of Kafka to support. Valid versions are: 0.8, 0.8.0, 0.8.1, 0.8.2, 0.9, 0.9.0, 0.9.0.0, 0.9.0.1, 0.10, 0.10.0, 0.10.0.0, 0.10.0.1, 0.10.1, 0.10.1.0, 0.10.2, 0.10.2.0, 0.11.0, 0.11.0.1, 0.11.0.2 |
+| kafka-version | string | yes | 0.8 | The client version of Kafka to support. Valid versions are: 0.8, 0.8.0, 0.8.1, 0.8.2, 0.9, 0.9.0, 0.9.0.0, 0.9.0.1, 0.10, 0.10.0, 0.10.0.0, 0.10.0.1, 0.10.1, 0.10.1.0, 0.10.2, 0.10.2.0. (master also supports 0.11.0, 0.11.0.1, 0.11.0.2 after #297)|
 | client-id | string | no | burrow-lagchecker | A string to be passed to Kafka as the client ID. |
 | tls | string | no | (empty) | If specified, it is the name of a TLS profile to use in this client configuration. |
 | sasl | string | no | (empty | If specified, it is the name of a SASL profile to use in this client configuration. |
