@@ -148,8 +148,7 @@ class-name="kakfa"
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
-| class-name | string | yes | (empty) | This is the name of the cluster module type. The available classes are:
-* kafka - Kafka cluster. [[Click here for additional configurations needed|Cluster-Kafka]] |
+| class-name | string | yes | (empty) | This is the name of the cluster module type. The available classes are:<ul><li>kafka - Kafka cluster.<br />[[Click here for additional configurations needed](Cluster-Kafka)]</li></ul> |
 
 
 ## Consumers
@@ -162,9 +161,7 @@ cluster="myclustername"
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
-| class-name | string | yes | (empty) | This is the name of the cluster module type. The available classes are:
-* kafka - Kafka-committed Offsets. [[Click here for additional configurations needed|Consumer-Kafka]]
-* kafka_zk - Zookeeper-committed Offsets for Kafka consumers. [[Click here for additional configurations needed|Consumer-Kafka-Zookeeper]] |
+| class-name | string | yes | (empty) | This is the name of the cluster module type. The available classes are:<ul><li>kafka - Kafka-committed Offsets.<br />[[Click here for additional configurations needed](Consumer-Kafka)]</li><li>kafka_zk - Zookeeper-committed Offsets for Kafka consumers.<br />[[Click here for additional configurations needed](Consumer-Kafka-Zookeeper)]</li></ul> |
 | cluster | string | yes | (empty) | This is the name of the cluster to which the consumers in this module belong. |
 
 
@@ -185,9 +182,7 @@ template-close="path/to/file2.tmpl"
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
-| class-name | string | yes | (empty) | This is the name of the cluster module type. The available classes are:
-* http - Send outbound HTTP request [[Click here for additional configurations needed|Notifier-HTTP]]
-* email - Send email. [[Click here for additional configurations needed|Notifier-Email]] |
+| class-name | string | yes | (empty) | This is the name of the cluster module type. The available classes are:<ul><li>http - Send outbound HTTP request<br />[[Click here for additional configurations needed](Notifier-HTTP)]</li><li>email - Send email.<br />[[Click here for additional configurations needed](Notifier-Email)]</li></ul>|
 | interval | integer | no | 60 | The number of seconds to wait between sending notifications for a single group. |
 | threshold | integer | no | 2 | The minimum group status to send out notifications for (refer to [StatusConstant](https://godoc.org/github.com/linkedin/Burrow/core/protocol/#StatusConstant) for values). |
 | group-whitelist | string (regex) | no | (empty) | If specified, only send notifications for groups that match this regular expression. |
