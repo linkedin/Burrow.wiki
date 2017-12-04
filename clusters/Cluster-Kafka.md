@@ -4,7 +4,7 @@ The "kafka" cluster module connects to a single Kafka cluster and continuously r
 The subheading must be a _unique_ name, such as \[cluster.myclustername\]. The "myclustername" part is the name by which this cluster will be referred to in other parts of the configuration, as well as in HTTP requests and notifications.
 ```
 [cluster.myclustername]
-class-name="kakfa"
+class-name="kafka"
 servers=[ "kafka01.example.com:10251", "kafka02.example.com:10251", "kafka03.example.com:10251" ]
 client-profile="profile-name"
 topic-refresh=120
