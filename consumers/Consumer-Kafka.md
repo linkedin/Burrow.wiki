@@ -4,7 +4,7 @@ The "kafka" consumer module connects to a single Kafka cluster and consumes the 
 The subheading must be a _unique_ name, such as \[consumer.myconsumers\]. The "myconsumers" part is the name that will be used when logging.
 ```
 [consumer.myconsumers]
-class-name="kakfa"
+class-name="kafka"
 cluster="myclustername"
 servers=[ "kafka01.example.com:10251", "kafka02.example.com:10251", "kafka03.example.com:10251" ]
 client-profile="profile-name"
