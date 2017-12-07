@@ -109,7 +109,7 @@ handshake-first=false
 ## HTTPServer
 The \[httpserver\] heading configures the HTTP server in Burrow. If this heading is not specified, Burrow will start the server on a random available port (which will be printed in the log output). If it is specified, it must have a _unique_ subheading specified, such as \[httpserver.mylistener\] (where "mylistener" is the subheading). Multiple subheadings may be specified in order to start the server listening on multiple addresses.
 ```
-[httpserver]
+[httpserver.mylistener]
 address=":8080"
 timeout=300
 tls="tls-profile-name"
