@@ -159,7 +159,7 @@ expire-cache=10
 The \[cluster\] heading configures a single Kafka cluster to fetch topic and offset information from. It is not required to specify this section, but if you don't you won't have Burrow doing any work. When it is specified, it must have a _unique_ subheading specified, such as \[cluster.myclustername\]. The "myclustername" part is the name by which this cluster will be referred to in other parts of the configuration, as well as in HTTP requests and notifications. You may configure as many cluster sections as you want (and Burrow is efficient at handling multiple Kafka clusters). Note that the cluster configuration only retrieves the topic list and cluster offsets. To get consumer group information, you must also configure a consumer section.
 ```
 [cluster.myclustername]
-class-name="kakfa"
+class-name="kafka"
 (add additional class configs here)
 ```
 | Key | Value Type | Required | Default Value | Description |
