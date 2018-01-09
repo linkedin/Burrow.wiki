@@ -25,7 +25,6 @@ template-close="path/to/file2.tmpl"
 | send-close | boolean | no | false | If true, use the `template-close` template to send a notification when the group status drops to OK (after it has been WARN or above). |
 | template-open | path | yes | (empty) | The path and filename of a template file that is used to compile the message to send for groups that pass the whitelist and status threshold (see [[Templates]] for more information on building the template). |
 | template-close | path | no | (empty) | The path and filename of a template file that is used to compile the message to send for groups that transition to OK (if `send-close` is true). |
-
 | server | string | yes | (empty) | The fully-qualified hostname of the SMTP server to connect to for sending mail. |
 | port | integer | yes | (none) | The port number to connect to on the SMTP server. The mailer will automatically detect if TLS can be used. |
 | from | string | yes | (empty) | The email address to send messages from. |
