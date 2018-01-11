@@ -171,7 +171,7 @@ class-name="kafka"
 The \[consumer\] heading configures a single repository to retrieve consumer group offsets and information from. It is not required to specify this section, but if you don't you won't have Burrow doing much work. When it is specified, it must have a _unique_ subheading specified, such as \[consumer.myconsumers\]. The "myconsumers" part is the name that will be used when writing logs about this module. You may configure as many consumer sections as you want for a given cluster.
 ```
 [consumer.myconsumers]
-class-name="kakfa"
+class-name="kafka"
 cluster="myclustername"
 (add additional class configs here)
 ```
