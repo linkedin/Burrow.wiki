@@ -6,3 +6,4 @@ Here are some pointers to other projects or tools that are utilizing Burrow.
 * [burrow-stats](https://github.com/tulios/burrow-stats) is a UI for looking at Burrow data in your browser
 * [BurrowUI](https://github.com/GeneralMills/BurrowUI) is another UI, offering more detailed status information
 * [burrow-dashboard](https://github.com/joway/burrow-dashboard) is a UI for Burrow v1.0.0 ( /v3/kafka API )
+* [burrow-client](https://github.com/dmitryilyin/burrow-client) is a simple CLI viewer for Burrow API.
