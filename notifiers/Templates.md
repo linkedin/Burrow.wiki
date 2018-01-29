@@ -96,14 +96,14 @@ type ConsumerGroupStatus struct {
 The StatusConstant type is an integer enum, and if you call the String() method on it (like {{.Status.String}}), you will get a text representation. You can also reference the integer values in the protocol/evaluator.go file.
 
 ## Helper Functions
-There are several helper functions that are mapped into the template as well, in order to assist with compiling or formatting the information in the status object. For example, to call the templateJSONEncoder helper on the Result.Partitions object:
+There are several helper functions that are mapped into the template as well, in order to assist with compiling or formatting the information in the status object. For example, to call the jsonencoder helper on the Result.Partitions object:
 ```
-{{call .templateJSONEncoder .Result.Partitions}}
+{{jsonencoder .Result.Partitions}}
 ```
 
 | Function | Arguments | Return Value | Description |
 | -------- | --------- | ------------ | ----------- |
-| templateJSONEncoder | any object | JSON encoded string | Encodes any object as a JSON string and returns that string |
+| jsonencoder | any object | JSON encoded string | Encodes any object as a JSON string and returns that string |
 | classifyTopicsByStatus | slice of PartitionStatus objects | map of status name strings to slices of PartitionStatus objects | Sorts the provided PartitionStatus objects by their status value and returns the result as a map of status types to the sorted lists |
 | templateCountPartitions | slice of PartitionStatus objects | map of status name strings to integers | Sorts the provided PartitionStatus objects by their status value and returns a count of each status type present as a map |
 | templateAdd | two integers | integer | Adds the two provided integers together and returns the result. |
