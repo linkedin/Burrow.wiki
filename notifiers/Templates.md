@@ -9,7 +9,7 @@ Every template is provided with a structure when it is compiled into a message. 
 struct {
     Cluster    string
     Group      string
-    Id         string
+    ID         string
     Start      time.Time
     Extras     map[string]string
     Result     *ConsumerGroupStatus
