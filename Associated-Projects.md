@@ -9,3 +9,4 @@ Here are some pointers to other projects or tools that are utilizing Burrow.
 * [burrow-client](https://github.com/dmitryilyin/burrow-client) is a simple CLI viewer for Burrow API.
 * [burrow_exporter](https://github.com/jirwin/burrow_exporter) Prometheus exporter for Burrow
 * [telegraf-reporter](https://github.com/jongho/kafka-burrow-telegraf-reporter) Python based Telegraf exec reporter.
+* [hsnburrowbeat](https://github.com/hsngerami/hsnburrowbeat) Send Consumers Lag To ElasticSearch
