@@ -1,6 +1,5 @@
 Message bodies in the notifiers are formatted according to the templates specified (either open or close templates). The format is the standard [Golang text template](http://golang.org/pkg/text/template/). There are several good posts available on how to compose Golang templates:
-* http://andlabs.lostsig.com/blog/2014/05/26/8/the-go-templates-post
-* http://jan.newmarch.name/go/template/chapter-template.html
+* http://andlabs.lostsig.com/blog/go-templates/
 * http://golangtutorials.blogspot.com/2011/06/go-templates.html
 
 ## Data in Templates
