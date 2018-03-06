@@ -42,4 +42,18 @@ Burrow found a problem with one of your consumer groups
 ...
 ```
 
-This also means that you can specify additional mail headers before the blank line, if needed. For details on creating templates for notifiers, please see the [[Templates]] page.
+This also means that you can specify additional mail headers before the blank line, if needed. For example, you could send an email with embedded html like so:
+```
+Subject: Burrow found a problem!
+MIME-version: 1.0;
+Content-Type: text/html; charset=UTF-8;
+
+<html>
+</head>
+<body>
+<h1> Burrow found a problem with one of your consumer groups </h1>
+</body>
+</html>
+```
+
+ For details on creating templates for notifiers, please see the [[Templates]] page.
