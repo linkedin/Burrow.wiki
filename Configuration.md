@@ -81,7 +81,7 @@ The \[tls\] heading sets up a TLS (or SSL, if you're old school) profile that ca
 certfile="certificate.crt"
 keyfile="keyfile.key"
 cafile="rootcerts.crt"
-no-verify=false
+noverify=false
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
