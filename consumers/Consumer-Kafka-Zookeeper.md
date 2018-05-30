@@ -4,7 +4,7 @@ The "kafka_zk" consumer module connects to the Zookeeper ensemble that the Kafka
 The subheading must be a _unique_ name, such as \[consumer.myconsumers\]. The "myconsumers" part is the name that will be used when logging.
 ```
 [consumer.myconsumers]
-class-name="kakfa_zk"
+class-name="kafka_zk"
 cluster="myclustername"
 servers=[ "zk01.example.com:2181", "zk02.example.com:2181", "zk03.example.com:2181" ]
 zookeeper-timeout=30
