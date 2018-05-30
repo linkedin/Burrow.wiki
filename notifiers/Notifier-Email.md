@@ -16,7 +16,7 @@ template-close="path/to/file2.tmpl"
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
-| class-name | string | yes | (empty) | This is the name of the notifier module type. For this module, it must be "http" |
+| class-name | string | yes | (empty) | This is the name of the notifier module type. For this module, it must be "email" |
 | interval | integer | no | 60 | The number of seconds to wait between sending notifications for a single group. |
 | threshold | integer | no | 2 | The minimum group status to send out notifications for (refer to [StatusConstant](https://godoc.org/github.com/linkedin/Burrow/core/protocol/#StatusConstant) for values). |
 | group-whitelist | string (regex) | no | (empty) | If specified, only send notifications for groups that match this regular expression. |
