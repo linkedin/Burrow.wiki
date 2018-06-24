@@ -56,4 +56,20 @@ Content-Type: text/html; charset=UTF-8;
 </html>
 ```
 
- For details on creating templates for notifiers, please see the [[Templates]] page.
+Or utilizing detailed variables supplied to the template:
+
+```
+Subject: [Burrow] Kafka Consumer Lag Alert
+
+The Kafka consumer groups you are monitoring are currently showing problems. The following groups are in a problem state (groups not listed are OK):
+
+Cluster:  {{Result..Cluster}}
+Group:    {{.Result.Group}}
+Status:   {{if eq 1 .Result.Status}}OK{{else if eq 1 .Result.Status}}WARNING{{else if eq 2 .Result.Status}}ERROR{{end}}
+Complete: {{.Result.Complete}}
+Errors:   {{len .Result.Partitions}} partitions have problems
+{{range .Result.Partitions}}          {{if eq 1 .Status}}   OK{{if eq 2 .Status}} WARN{{else if eq 2 .Status}}  ERR{{else if eq 3 .Status}} STOP{{else if eq 4 .Status}}STALL{{end}} {{.Topic}}:{{.Partition}} ({{.Start.Timestamp}}, {{.Start.Offset}}, {{.Start.Lag}}) -> ({{.End.Timestamp}}, {{.End.Offset}}, {{.End.Lag}})
+{{end}}{{end}}
+```
+
+ For further details on creating templates for notifiers, please see the [[Templates]] page.
