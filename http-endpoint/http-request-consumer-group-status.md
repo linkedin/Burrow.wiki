@@ -14,8 +14,8 @@ GET /v3/kafka/(cluster)/consumer/(group)/lag
 ### Parameters
 | Name | Format | Description |
 | ---- | ------ | ----------- |
-| cluster | string | The name of a Kafka cluster, as returned by the [[List Clusters|http-request-list-clusters]] request. |
-| group | string | The name of a Kafka consumer group, as returned by the [[List Consumers|http-request-list-consumers]] request. |
+| cluster | string | The name of a Kafka cluster, as returned by the [[List Clusters\|http-request-list-clusters]] request. |
+| group | string | The name of a Kafka consumer group, as returned by the [[List Consumers\|http-request-list-consumers]] request. |
 
 
 ### Response
