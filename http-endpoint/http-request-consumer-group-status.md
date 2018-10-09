@@ -81,7 +81,7 @@ The `status` fields are a short string describing the status of either the group
 * **OK** - The group or partition is in a good state
 * **WARN** - The group or partition is in a warning state. For example, the offsets are moving but lag is increasing
 * **ERR** - The group is in an error state. For example, the offsets have stopped for one or more partitions but lag is non-zero
-* **STOP** - The partition has stopped. For example, the offsets have not been committed in a log period of time
+* **STOP** - The partition has stopped. For example, the offsets have not been committed in a long period of time
 * **STALL** - The partition has stalled. For example, the offsets are being committed, but they are not changing and the lag is non-zero
 
 The `maxlag` field contains a partition status object that describes the partition that currently has the highest ending lag.
