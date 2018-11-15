@@ -10,9 +10,9 @@ For each consumer offset, we store the offset itself, the timestamp that the con
 The following rules are used for evaluation of a group's status for a given partition:
 
 1. If any lag within the window is zero, the status is considered to be OK.
-2. If the consumer offset does not change over the window, and the lag is either fixed or increasing, the consumer is in an ERROR state, and the partition is marked as STALLED.
+2. If the consumer offset does not change over the window, and the lag is either fixed or increasing, the consumer is in an ERROR state, and the partition is marked as STALLED. Consumer is still committing offsets.
 3. If the consumer offsets are increasing over the window, but the lag either stays the same or increases between every pair of offsets, the consumer is in a WARNING state. This means that the consumer is slow, and is falling behind.
-4. If the difference between the time now and the time of the most recent offset is greater than the difference between the most recent offset and the oldest offset in the window, the consumer is in an ERROR state and the partition is marked as STOPPED. However, if the consumer offset and the current broker offset for the partition are equal, the partition is not considered to be in error.
+4. If the difference between the time now and the time of the most recent offset is greater than the difference between the most recent offset and the oldest offset in the window, the consumer is in an ERROR state and the partition is marked as STOPPED. However, if the consumer offset and the current broker offset for the partition are equal, the partition is not considered to be in error. Consumer has not recently committed offsets.
 5. If the lag is -1, this is a special value that means we do not have a broker offset yet for that partition. This only happens when Burrow is starting up, and the status is considered to be OK.
 
 Burrow will attempt to evaluate partitions early, before the window of offsets is full. This can lead to some false information as Burrow is starting up and picking up offset commits. The "complete" flag in the group status will specify, as a percentage, how much data Burrow has to work with.
