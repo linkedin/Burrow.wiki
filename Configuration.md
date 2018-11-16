@@ -44,7 +44,7 @@ use-compression=true
 The \[zookeeper\] heading specifies a Zookeeper ensemble to use in order to store metadata for modules and provide locking between multiple copies of Burrow. This allows you to run multiple copies of Burrow with only one being allowed to execute the notifiers at any time.
 ```
 [zookeeper]
-servers=["zkhost01.example.com:2181", "zkhost02.example.com:2181", "zkhost03.example.com:2181" ]
+servers=["zkhost01.example.com:2181", "zkhost02.example.com:2181", "zkhost03.example.com:2181"]
 timeout=6
 root-path=/mypath/burrow
 ```
@@ -69,7 +69,7 @@ sasl="mysaslprofile"
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
-| kafka-version | string | yes | 0.8 | The client version of Kafka to support. Valid versions are: 0.8, 0.8.0, 0.8.1, 0.8.2, 0.9, 0.9.0, 0.9.0.0, 0.9.0.1, 0.10, 0.10.0, 0.10.0.0, 0.10.0.1, 0.10.1, 0.10.1.0, 0.10.2, 0.10.2.0. (master also supports 0.11.0, 0.11.0.1, 0.11.0.2 after #297)|
+| kafka-version | string | yes | 0.8 | The client version of Kafka to support. Valid versions are: 0.8, 0.8.0, 0.8.1, 0.8.2, 0.9, 0.9.0, 0.9.0.0, 0.9.0.1, 0.10, 0.10.0, 0.10.0.0, 0.10.0.1, 0.10.1, 0.10.1.0, 0.10.2, 0.10.2.0, 0.11.0, 0.11.0.1, 0.11.0.2, 1.0.0, 1.0.1, 1.0.2, 1.1.0, 1.1.1 (_master_ also supports 2.0.0, 2.0.1 after [#447](/linkedin/Burrow/pull/447))|
 | client-id | string | no | burrow-lagchecker | A string to be passed to Kafka as the client ID. |
 | tls | string | no | (empty) | If specified, it is the name of a TLS profile to use in this client configuration. |
 | sasl | string | no | (empty | If specified, it is the name of a SASL profile to use in this client configuration. |
