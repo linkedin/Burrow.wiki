@@ -148,12 +148,13 @@ The \[evaluator\] heading configures the evaluator subsystem in Burrow. It is no
 [evaluator.mystorage]
 class-name="caching"
 expire-cache=10
+
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
 | class-name | string | yes | (empty) | This is the name of the module type. The only permitted value is "caching". |
 | expire-cache | integer | no | 604800 | The number of seconds to cache evaluation results for. |
-
+|minimum-complete|float|no|0.0|A minimum threshold for completeness for evaluating partitions: any partition which has a completeness below this value will be marked as OK without evaluating it (see [#388](/linkedin/Burrow/pull/388)).|
 
 ## Clusters
 The \[cluster\] heading configures a single Kafka cluster to fetch topic and offset information from. It is not required to specify this section, but if you don't you won't have Burrow doing any work. When it is specified, it must have a _unique_ subheading specified, such as \[cluster.myclustername\]. The "myclustername" part is the name by which this cluster will be referred to in other parts of the configuration, as well as in HTTP requests and notifications. You may configure as many cluster sections as you want (and Burrow is efficient at handling multiple Kafka clusters). Note that the cluster configuration only retrieves the topic list and cluster offsets. To get consumer group information, you must also configure a consumer section.
