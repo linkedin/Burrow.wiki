@@ -17,5 +17,5 @@ zookeeper-path="/kafka-cluster"
 | servers | list of hostname:port | yes | (none) | A list of strings in the form "hostname:port" that point to the servers in the Zookeeper cluster. At least one is required. |
 | zookeeper-timeout | integer | no | 30 | The session timeout to use when connecting to Zookeeper. |
 | zookeeper-path | string | no | (empty) | If specified, this is the root of the Kafka cluster metadata in the Zookeeper ensemble. If not specified, the root path is used. |
-| group-whitelist | string (regex) | no | (empty) | If specified, only send offsets for groups that match this regular expression. |
-| group-blacklist | string (regex) | no | (empty) | If specified, only send offsets for groups that DO NOT match this regular expression. This is processed after the whitelist (if specified). |
+| group-allowlist | string (regex) | no | (empty) | If specified, only send offsets for groups that match this regular expression. |
+| group-denylist | string (regex) | no | (empty) | If specified, only send offsets for groups that DO NOT match this regular expression. This is processed after the allowlist (if specified). |
