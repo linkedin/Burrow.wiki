@@ -10,8 +10,8 @@ servers=[ "kafka01.example.com:10251", "kafka02.example.com:10251", "kafka03.exa
 client-profile="profile-name"
 offsets-topic="__consumer_offsets"
 start-latest=true
-group-whitelist=".*"
-group-blacklist="^not-this-group$"
+group-allowlist=".*"
+group-denylist="^not-this-group$"
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
@@ -21,5 +21,5 @@ group-blacklist="^not-this-group$"
 | client-profile | string | no | (empty) | The name of a configured client-profile section. If no profile is specified, a default configuration for the client will be used. |
 | offsets-topic | string | no | __consumer_offsets | The name of the internal topic used for consumer offsets. |
 | start-latest | boolean | no | false | If true, start consuming the offsets topic from the last (latest) offset. Otherwise, start from the earliest offset. |
-| group-whitelist | string (regex) | no | (empty) | If specified, only send offsets for groups that match this regular expression. |
-| group-blacklist | string (regex) | no | (empty) | If specified, only send offsets for groups that DO NOT match this regular expression. This is processed after the whitelist (if specified). |
+| group-allowlist | string (regex) | no | (empty) | If specified, only send offsets for groups that match this regular expression. |
+| group-denylist | string (regex) | no | (empty) | If specified, only send offsets for groups that DO NOT match this regular expression. This is processed after the allowlist (if specified). |
