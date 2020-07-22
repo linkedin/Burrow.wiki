@@ -130,7 +130,7 @@ intervals=10
 expire-group=604800
 workers=20
 min-distance=1
-group-whitelist=".*"
+group-allowlist=".*"
 ```
 | Key | Value Type | Required | Default Value | Description |
 | --- | ---------- | -------- | ------------- | ----------- |
@@ -139,7 +139,7 @@ group-whitelist=".*"
 | expire-group | integer | no | 604800 | The number of seconds after which a group will be purged if it has not committed offsets. |
 | workers | integer | no | 20 | The number of worker goroutines to start up. This number can be increased to provide more parallelism in the storage module. |
 | min-distance | integer | no | 0 | Coalesce offset commits that are more frequent than this number of seconds. Used with the intervals configuration, this can be used to set a minimum time for the offset window (10 offsets x 15s = 150s minimum window). |
-| group-whitelist | string (regex) | no | (empty) | If specified, ignore data for groups that do not match the regular expression. |
+| group-allowlist | string (regex) | no | (empty) | If specified, ignore data for groups that do not match the regular expression. |
 
 
 ## Evaluator
@@ -189,8 +189,8 @@ The \[notifier\] heading configures a method for sending out notifications of gr
 class-name="http"
 interval=30
 threshold=3
-group-whitelist="^important-group-prefix.*$"
-group-blacklist="^not-this-group$"
+group-allowlist="^important-group-prefix.*$"
+group-denylist="^not-this-group$"
 extras={ key1="value1", key2="value2" }2" }
 send-close=true
 template-open="path/to/file1.tmpl"
@@ -202,11 +202,11 @@ template-close="path/to/file2.tmpl"
 | class-name | string | yes | (empty) | This is the name of the cluster module type. The available classes are:<ul><li>http - Send outbound HTTP request<br />[[Click here for additional configurations needed](Notifier-HTTP)]</li><li>email - Send email.<br />[[Click here for additional configurations needed](Notifier-Email)]</li></ul>|
 | interval | integer | no | 60 | The number of seconds to wait between sending notifications for a single group. |
 | threshold | integer | no | 2 | The minimum group status to send out notifications for (refer to [StatusConstant](https://godoc.org/github.com/linkedin/Burrow/core/protocol/#StatusConstant) for values). |
-| group-whitelist | string (regex) | no | (empty) | If specified, only send notifications for groups that match this regular expression. |
-| group-blacklist | string (regex) | no | (empty) | If specified, only send notifications for groups that DO NOT match this regular expression. This is processed after the whitelist (if specified). |
+| group-allowlist | string (regex) | no | (empty) | If specified, only send notifications for groups that match this regular expression. |
+| group-denylist | string (regex) | no | (empty) | If specified, only send notifications for groups that DO NOT match this regular expression. This is processed after the allowlist (if specified). |
 | extras | map (string -> string) | no | (empty) | A map of values that will be available when compiling the template for the message to send. |
 | send-close | boolean | no | false | If true, use the `template-close` template to send a notification when the group status drops to OK (after it has been WARN or above). |
-| template-open | path | yes | (empty) | The path and filename of a template file that is used to compile the message to send for groups that pass the whitelist and status threshold (see [[Templates]] for more information on building the template). |
+| template-open | path | yes | (empty) | The path and filename of a template file that is used to compile the message to send for groups that pass the allowlist and status threshold (see [[Templates]] for more information on building the template). |
 | template-close | path | no | (empty) | The path and filename of a template file that is used to compile the message to send for groups that transition to OK (if `send-close` is true). |
 | headers | map (string -> string) | no | (empty) | A map of headers to values to be set on the http request |
 
