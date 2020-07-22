@@ -7,8 +7,8 @@ The subheading must be a _unique_ name, such as \[notifier.tellme\]. The "tellme
 class-name="email"
 interval=30
 threshold=3
-group-whitelist="^important-group-prefix.*$"
-group-blacklist="^not-this-group$"
+group-allowlist="^important-group-prefix.*$"
+group-denylist="^not-this-group$"
 extras={ key1="value1", key2="value2" }
 send-close=true
 template-open="path/to/file1.tmpl"
@@ -19,8 +19,8 @@ template-close="path/to/file2.tmpl"
 | class-name | string | yes | (empty) | This is the name of the notifier module type. For this module, it must be "email" |
 | interval | integer | no | 60 | The number of seconds to wait between sending notifications for a single group. |
 | threshold | integer | no | 2 | The minimum group status to send out notifications for (refer to [StatusConstant](https://godoc.org/github.com/linkedin/Burrow/core/protocol/#StatusConstant) for values). |
-| group-whitelist | string (regex) | no | (empty) | If specified, only send notifications for groups that match this regular expression. |
-| group-blacklist | string (regex) | no | (empty) | If specified, only send notifications for groups that DO NOT match this regular expression. This is processed after the whitelist (if specified). |
+| group-allowlist | string (regex) | no | (empty) | If specified, only send notifications for groups that match this regular expression. |
+| group-denylist | string (regex) | no | (empty) | If specified, only send notifications for groups that DO NOT match this regular expression. This is processed after the allowlist (if specified). |
 | extras | map (string -> string) | no | (empty) | A map of values that will be available when compiling the template for the message to send. |
 | send-close | boolean | no | false | If true, use the `template-close` template to send a notification when the group status drops to OK (after it has been WARN or above). |
 | template-open | path | yes | (empty) | The path and filename of a template file that is used to compile the message to send for groups that pass the whitelist and status threshold (see [[Templates]] for more information on building the template). |
